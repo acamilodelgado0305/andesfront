@@ -252,6 +252,19 @@ const RootLayout = () => {
     textStrong: isDark ? '#faf9f5' : '#111827',
     textMuted: isDark ? '#a8a59e' : '#6b7280',
     headerBtnText: isDark ? '#d6d3ca' : '#374151',
+    // Sidebar
+    navText: isDark ? '#d6d3ca' : '#4b5563',
+    navIcon: isDark ? '#a8a59e' : '#6b7280',
+    navActiveBg: isDark ? 'rgba(122,167,255,0.16)' : '#eff6ff',
+    navActiveText: isDark ? '#7aa7ff' : '#1d4ed8',
+    navLabel: isDark ? '#a8a59e' : '#9ca3af',
+    navDivider: isDark ? '#403e3a' : '#f0f0f0',
+    dashed: isDark ? '#5a5852' : '#d1d5db',
+    planBg: isDark ? 'rgba(74,222,128,0.10)' : '#f0fdf4',
+    planBorder: isDark ? 'rgba(74,222,128,0.25)' : '#bbf7d0',
+    planLabel: isDark ? '#4ade80' : '#16a34a',
+    planName: isDark ? '#faf9f5' : '#15803d',
+    planDate: isDark ? '#a8a59e' : '#4ade80',
   };
 
   const [isSiderCollapsed, setIsSiderCollapsed] = useState(true);
@@ -772,13 +785,13 @@ const RootLayout = () => {
               {/* ── Badge suscripción (pie del sidebar) ── */}
               {!collapsed && (
                 <div style={{
-                  margin: '0 8px 8px',
+                  margin: '8px 8px 4px',
                   padding: '8px 10px',
                   borderRadius: 8,
                   background: demoActive
                     ? 'linear-gradient(135deg,#0f172a,#7c3aed)'
-                    : trialActive ? 'linear-gradient(135deg,#030d1f,#1d4ed8)' : '#f0fdf4',
-                  border: (demoActive || trialActive) ? 'none' : '1px solid #bbf7d0',
+                    : trialActive ? 'linear-gradient(135deg,#030d1f,#1d4ed8)' : shell.planBg,
+                  border: (demoActive || trialActive) ? 'none' : `1px solid ${shell.planBorder}`,
                   flexShrink: 0,
                 }}>
                   {demoActive ? (
@@ -797,12 +810,12 @@ const RootLayout = () => {
                     </>
                   ) : paidActive ? (
                     <>
-                      <p style={{ margin: 0, fontSize: 10, color: '#16a34a', fontWeight: 600, textTransform: 'uppercase' }}>Plan activo</p>
-                      <p style={{ margin: '2px 0 0', fontSize: 11, color: '#15803d', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <p style={{ margin: 0, fontSize: 10, color: shell.planLabel, fontWeight: 600, textTransform: 'uppercase' }}>Plan activo</p>
+                      <p style={{ margin: '2px 0 0', fontSize: 11, color: shell.planName, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {subscriptionData.planName || 'Suscripción activa'}
                       </p>
                       {subscriptionData.endDate && (
-                        <p style={{ margin: '1px 0 0', fontSize: 10, color: '#4ade80' }}>
+                        <p style={{ margin: '1px 0 0', fontSize: 10, color: shell.planDate }}>
                           Hasta {diaPlan(subscriptionData.endDate).format('DD MMM YYYY')}
                         </p>
                       )}
@@ -815,13 +828,13 @@ const RootLayout = () => {
               <div style={{
                 height: 52, display: 'flex', alignItems: 'center',
                 padding: collapsed ? '0 12px' : '0 16px',
-                borderBottom: '1px solid #e9eaec', flexShrink: 0,
+                borderBottom: `1px solid ${shell.border}`, flexShrink: 0,
                 justifyContent: collapsed ? 'center' : 'flex-start', gap: 8,
               }}>
                 <Link to="/inicio" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <img src="/images/logo.png" alt="Rapictrl" style={{ height: 28, width: 28, objectFit: 'contain', flexShrink: 0 }} />
                   {!collapsed && (
-                    <span style={{ fontSize: 15, fontWeight: 700, color: '#111827', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: shell.textStrong, whiteSpace: 'nowrap' }}>
                       Rapictrl
                     </span>
                   )}
@@ -829,21 +842,21 @@ const RootLayout = () => {
               </div>
 
               {/* ── Nav ── */}
-              <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '6px 0' }}>
+              <div className="qc-sidebar-nav" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '6px 0' }}>
                 {navSections.map((section, si) => (
                   <div key={si}>
                     {/* Etiqueta de sección (solo expandido, solo si tiene label) */}
                     {section.sectionLabel && !collapsed && (
                       <div style={{ padding: '12px 16px 2px', display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontSize: 10, fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontSize: 10, fontWeight: 600, color: shell.navLabel, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>
                           {section.sectionLabel}
                         </span>
-                        <div style={{ flex: 1, height: 1, backgroundColor: '#f0f0f0' }} />
+                        <div style={{ flex: 1, height: 1, backgroundColor: shell.navDivider }} />
                       </div>
                     )}
                     {/* Divisor sutil en colapsado entre secciones con label */}
                     {section.sectionLabel && collapsed && si > 0 && (
-                      <div style={{ margin: '4px 10px', height: 1, backgroundColor: '#f0f0f0' }} />
+                      <div style={{ margin: '4px 10px', height: 1, backgroundColor: shell.navDivider }} />
                     )}
 
                     {section.items.map(item => {
@@ -863,16 +876,17 @@ const RootLayout = () => {
                               padding: collapsed ? '7px 0' : '7px 10px',
                               justifyContent: collapsed ? 'center' : 'flex-start',
                               borderRadius: 7,
-                              backgroundColor: isActive ? '#eff6ff' : 'transparent',
-                              color: isActive ? '#1d4ed8' : '#4b5563',
+                              // Sin fondo inline en los inactivos: taparía el hover.
+                              backgroundColor: isActive ? shell.navActiveBg : undefined,
+                              color: isActive ? shell.navActiveText : shell.navText,
                               fontWeight: isActive ? 600 : 400,
                               fontSize: 13,
                               cursor: 'pointer',
                               transition: 'background 0.12s, color 0.12s',
                             }}
-                            className={!isActive ? 'hover:bg-gray-100 hover:!text-gray-900' : ''}
+                            className={!isActive ? 'hover:bg-gray-100 hover:!text-gray-900 dark:hover:bg-[#3a3a38] dark:hover:!text-[#faf9f5]' : ''}
                           >
-                            <span style={{ fontSize: 14, flexShrink: 0, color: isActive ? '#1d4ed8' : '#6b7280' }}>
+                            <span style={{ fontSize: 14, flexShrink: 0, color: isActive ? shell.navActiveText : shell.navIcon }}>
                               {item.icon}
                             </span>
                             {!collapsed && (
@@ -895,10 +909,10 @@ const RootLayout = () => {
                       display: 'flex', alignItems: 'center', gap: 10,
                       width: 'calc(100% - 12px)', margin: '8px 6px 0',
                       padding: '7px 10px', borderRadius: 7,
-                      border: '1px dashed #d1d5db', background: 'transparent',
-                      color: '#6b7280', fontSize: 12, cursor: 'pointer',
+                      border: `1px dashed ${shell.dashed}`,
+                      color: shell.textMuted, fontSize: 12, cursor: 'pointer',
                     }}
-                    className="hover:bg-gray-100"
+                    className="bg-transparent hover:bg-gray-100 dark:hover:bg-[#3a3a38]"
                   >
                     <AppstoreOutlined style={{ fontSize: 13 }} />
                     <span style={{ whiteSpace: 'nowrap' }}>
@@ -943,7 +957,7 @@ const RootLayout = () => {
               )}
 
               {/* ── Footer: usuario ── */}
-              <div style={{ flexShrink: 0, borderTop: '1px solid #e9eaec' }}>
+              <div style={{ flexShrink: 0, borderTop: `1px solid ${shell.border}` }}>
                 <Dropdown overlay={collapsedProfileMenu} trigger={['click']} placement="topRight">
                   <div style={{
                     display: 'flex', alignItems: 'center', gap: 10,
@@ -951,24 +965,24 @@ const RootLayout = () => {
                     justifyContent: collapsed ? 'center' : 'flex-start',
                     cursor: 'pointer', transition: 'background 0.15s',
                   }}
-                    className="hover:bg-gray-50"
+                    className="hover:bg-gray-50 dark:hover:bg-[#3a3a38]"
                   >
                     <UserAvatar user={user} size={30} />
                     {!collapsed && (
                       <>
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: 12, fontWeight: 600, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <div style={{ fontSize: 12, fontWeight: 600, color: shell.textStrong, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {user.name || 'Usuario'}
                           </div>
-                          <div style={{ fontSize: 11, color: '#9ca3af', textTransform: 'capitalize' }}>
+                          <div style={{ fontSize: 11, color: shell.navLabel, textTransform: 'capitalize' }}>
                             {user.role}
                           </div>
                         </div>
                         <button
                           onClick={(e) => { e.stopPropagation(); logout(); }}
                           title="Cerrar sesión"
-                          style={{ width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 6, color: '#9ca3af', border: 'none', background: 'none', cursor: 'pointer', flexShrink: 0 }}
-                          className="hover:bg-red-50 hover:!text-red-500"
+                          style={{ width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 6, color: shell.navLabel, border: 'none', cursor: 'pointer', flexShrink: 0 }}
+                          className="bg-transparent hover:bg-red-50 hover:!text-red-500 dark:hover:bg-red-500/15 dark:hover:!text-red-400"
                         >
                           <LogoutOutlined style={{ fontSize: 13 }} />
                         </button>

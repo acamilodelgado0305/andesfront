@@ -93,6 +93,13 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 html.dark ::-webkit-scrollbar-thumb:hover { background: #5a5852; }
 
+/* Menú lateral: barra delgada y sin riel, para que no parezca una franja aparte. */
+html .qc-sidebar-nav::-webkit-scrollbar { width: 6px; }
+html .qc-sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+html .qc-sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--qc-relleno-fuerte); border: 0; border-radius: 6px;
+}
+
 /* ---------------------------------------------------------------------------
    Adaptación global de utilidades Tailwind más comunes en superficies
    personalizadas (tarjetas, fondos, textos y bordes hardcodeados).
