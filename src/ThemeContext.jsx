@@ -54,12 +54,18 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [backendPreference]);
 
-  // Cambia el tema: estado + DOM + caché local + backend.
+  // Cambia el tema: estado + DOM + caché local + usuario guardado + backend.
+  // El usuario de la sesión (localStorage `authUser`) también lleva
+  // theme_preference: si no se actualiza, al recargar la página el efecto de
+  // arriba toma ese valor viejo como si fuera el del backend y deshace el cambio.
+  const hasUser = Boolean(auth?.user);
+  const patchUser = auth?.patchUser;
   const setTheme = useCallback((next) => {
     setMode(next);
     storeTheme(next);
+    if (hasUser) patchUser?.({ theme_preference: next });
     persistThemeToBackend(next);
-  }, []);
+  }, [hasUser, patchUser]);
 
   // Alterna rápido entre claro y oscuro (ignora 'system' para el botón rápido).
   const toggleTheme = useCallback(() => {
